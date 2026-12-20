@@ -26,6 +26,8 @@ production_level/
 │   │   └── test.ipynb
 │   └── part_b/
 │       └── notebook92bfa1fc24.ipynb
+├── scripts/
+│   └── download_index.py
 ├── src/
 │   ├── __init__.py
 │   ├── agents/
@@ -48,13 +50,23 @@ production_level/
 
 ## Notes
 
-- **Vector store & large artifacts:** `embeddings.csv`, `index.faiss`, and `index.pkl` are intentionally **not** copied here and are ignored by `.gitignore`. `src/agents/shared_resources.py` loads `index.faiss` and `index.pkl` directly from `../PARTB/`.
+- **Vector store & large artifacts:** `embeddings.csv`, `index.faiss`, and `index.pkl` are intentionally **not** committed to Git (ignored by `.gitignore`). The FAISS index files (`index.faiss` and `index.pkl`) are hosted on Hugging Face Hub: https://huggingface.co/datasets/krishpatel75670/newsqa-faiss-index.
+  - `src/agents/shared_resources.py` checks `data/vectorstore/` first and falls back to `../PARTB/` if present locally.
+  - **Security note:** `FAISS.load_local(..., allow_dangerous_deserialization=True)` unpickles `index.pkl`. Only load `index.pkl` from the official dataset repo above or rebuild it yourself using the notebooks in `notebooks/`.
 - **Environment variables:** Copy `.env.example` to `.env` and fill in `GOOGLE_API_KEY` (or rely on the workspace-root `.env` loaded by `python-dotenv`).
-- **Additional runtime packages:** `requirements.txt` is copied directly from the workspace root; the agents, orchestrator, and Streamlit UI also import `langchain-google-genai`, `langchain-classic`, `langsmith`, and `streamlit`.
+- **Additional runtime packages:** `requirements.txt` is copied directly from the workspace root; the agents, orchestrator, download script, and Streamlit UI also import `langchain-google-genai`, `langchain-classic`, `langsmith`, `huggingface-hub`, and `streamlit`.
 
-## Running the App
+## Setup & Running the App
 
 From inside `production_level/`:
+
+1. Download the FAISS index (not needed if `../PARTB/index.faiss` and `../PARTB/index.pkl` already exist locally):
+
+```bash
+python scripts/download_index.py
+```
+
+2. Launch the Streamlit app:
 
 ```bash
 streamlit run src/app/main.py
