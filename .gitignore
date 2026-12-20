@@ -1,0 +1,28 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+venv/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large data & vector store artifacts
+*.csv
+*.faiss
+*.pkl
+*.parquet
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

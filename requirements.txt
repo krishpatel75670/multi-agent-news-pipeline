@@ -1,0 +1,20 @@
+# NewsQA dataset and data processing
+datasets
+pandas
+numpy
+
+# LangChain and vector retrieval
+langchain-core
+langchain-community
+langchain-huggingface
+langchain-text-splitters
+faiss-cpu
+sentence-transformers
+
+# Configuration
+python-dotenv
+
+# Optional: uncomment for 4-bit quantized LLM inference
+# bitsandbytes>=0.46.1
+
+google-genai>=2.34.0
