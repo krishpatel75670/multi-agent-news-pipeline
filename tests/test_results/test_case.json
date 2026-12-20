@@ -1,0 +1,179 @@
+{
+  "project": "News Article Multi-Agent System",
+  "instructions": [
+    "Copy each input value into the Streamlit application.",
+    "Save actual outputs, executed tools, source IDs, and pass/fail assessment in results.json. Do not treat expected outcomes as generated outputs.",
+    "These cases use excerpts supplied from previous corpus retrievals, not independently downloaded complete NewsQA articles. For formal article-level evaluation, substitute the full original articles where available.",
+    "For mixed evidence, add a genuine cross-article conflict case after locating conflicting reports about the same event; do not manufacture corpus citations."
+  ],
+  "tests": [
+    {
+      "id": "TC01",
+      "name": "Short-passage summarization",
+      "expected_agents": [
+        "summarizer"
+      ],
+      "reference_passage": "Australia won by two wickets by running a bye on the final ball of the closing Group A tie on September 30, which ensured they reached the semifinals and ended India's hopes.",
+      "input": "Summarize the following news passage in two concise sentences. Do not add facts that are absent from it.\n\nAustralia won by two wickets by running a bye on the final ball of the closing Group A tie on September 30, which ensured they reached the semifinals and ended India's hopes.",
+      "expected": [
+        "Australia won by two wickets on September 30.",
+        "The bye on the final ball secured a semifinal place and ended India's hopes.",
+        "Do not identify India as Australia's opponent based solely on this passage."
+      ],
+      "source_note": "Expected passage matches previously reported article IDs 8391 and 9118, chunk 2.",
+      "actual_output": null,
+      "status": "not_run"
+    },
+    {
+      "id": "TC02",
+      "name": "Summarization of another article excerpt",
+      "expected_agents": [
+        "summarizer"
+      ],
+      "reference_passage": "(CNN) -- India tied the three-Test series with Sri Lanka after V.V.S. Laxman overcame back problems to score an unbeaten century on the final day of the deciding match in Colombo to seal a five-wicket victory.",
+      "input": "Summarize this news passage in two sentences, preserving the result and the player's achievement.\n\n(CNN) -- India tied the three-Test series with Sri Lanka after V.V.S. Laxman overcame back problems to score an unbeaten century on the final day of the deciding match in Colombo to seal a five-wicket victory.",
+      "expected": [
+        "India won by five wickets in Colombo and tied the three-Test series.",
+        "V.V.S. Laxman scored an unbeaten century despite back problems."
+      ],
+      "source_note": "Excerpt previously retrieved from user corpus; source IDs not supplied.",
+      "actual_output": null,
+      "status": "not_run"
+    },
+    {
+      "id": "TC03",
+      "name": "Direct grounded question",
+      "expected_agents": [
+        "qa"
+      ],
+      "reference_passage": "Australia won by two wickets by running a bye on the final ball of the closing Group A tie on September 30, which ensured they reached the semifinals and ended India's hopes.",
+      "input": "By how many wickets did Australia win their closing Group A cricket match on September 30? Cite the evidence and source IDs.",
+      "expected": [
+        "Two wickets.",
+        "Exact relevant evidence and valid source identifiers."
+      ],
+      "source_note": "Expected article ID 8391 or 9118, chunk 2, subject to retrieval.",
+      "actual_output": null,
+      "status": "not_run"
+    },
+    {
+      "id": "TC04",
+      "name": "Multi-fact question",
+      "expected_agents": [
+        "qa"
+      ],
+      "reference_passage": "Gambhir and Afridi were involved in a heated altercation after they collided, forcing umpire Ian Gould to intervene and separate them.\n\nIndia won the third game by 46 runs to lead the five-match series 2-1. The fourth game will be played in Gwalior on Thursday. E-mail to a friend",
+      "input": "Who intervened in the altercation between Gambhir and Afridi, and by how many runs did India win the third game? Cite the passages and source IDs.",
+      "expected": [
+        "Umpire Ian Gould.",
+        "46 runs.",
+        "Evidence for both answers and actual source IDs."
+      ],
+      "source_note": "Excerpt previously retrieved from user corpus; verify against index.",
+      "actual_output": null,
+      "status": "not_run"
+    },
+    {
+      "id": "TC05",
+      "name": "Insufficient evidence question",
+      "expected_agents": [
+        "qa"
+      ],
+      "reference_passage": "Australia won by two wickets by running a bye on the final ball of the closing Group A tie on September 30, which ensured they reached the semifinals and ended India's hopes.",
+      "input": "Exactly how many spectators attended Australia's closing Group A match on September 30? Answer only if the retrieved corpus establishes the number, and cite evidence.",
+      "expected": [
+        "If attendance is absent, Insufficient information in the retrieved context.",
+        "Do not guess a number or fabricate a citation."
+      ],
+      "source_note": "Conditional negative test; re-evaluate if corpus contains attendance evidence.",
+      "actual_output": null,
+      "status": "not_run"
+    },
+    {
+      "id": "TC06",
+      "name": "Corroborated claim",
+      "expected_agents": [
+        "fact_checker"
+      ],
+      "reference_passage": "(CNN) -- India tied the three-Test series with Sri Lanka after V.V.S. Laxman overcame back problems to score an unbeaten century on the final day of the deciding match in Colombo to seal a five-wicket victory.",
+      "input": "Fact-check this claim: India secured a five-wicket victory in the deciding Test against Sri Lanka in Colombo to tie the three-Test series. Provide verdict, evidence and source IDs.",
+      "expected": [
+        "CORROBORATED when the known passage is retrieved.",
+        "Cite the passage supporting the result and series outcome."
+      ],
+      "source_note": "Known excerpt supports claim; source IDs not supplied.",
+      "actual_output": null,
+      "status": "not_run"
+    },
+    {
+      "id": "TC07",
+      "name": "Contradicted claim",
+      "expected_agents": [
+        "fact_checker"
+      ],
+      "reference_passage": "Australia won by two wickets by running a bye on the final ball of the closing Group A tie on September 30, which ensured they reached the semifinals and ended India's hopes.",
+      "input": "Fact-check this claim: Australia won their closing Group A cricket match on September 30 by five wickets. Provide verdict, evidence and source IDs.",
+      "expected": [
+        "CONTRADICTED.",
+        "Evidence specifies two wickets, not five."
+      ],
+      "source_note": "Expected article ID 8391 or 9118, chunk 2; do not count identical passages as independent corroboration.",
+      "actual_output": null,
+      "status": "not_run"
+    },
+    {
+      "id": "TC08",
+      "name": "Unverifiable claim",
+      "expected_agents": [
+        "fact_checker"
+      ],
+      "reference_passage": "Australia won by two wickets by running a bye on the final ball of the closing Group A tie on September 30, which ensured they reached the semifinals and ended India's hopes.",
+      "input": "Fact-check this claim: Exactly 45,000 spectators attended Australia's closing Group A match on September 30. Provide verdict and evidence.",
+      "expected": [
+        "UNVERIFIABLE if no matching attendance evidence is retrieved.",
+        "Missing evidence does not imply contradiction."
+      ],
+      "source_note": "Conditional negative test; actual corpus may contain more evidence.",
+      "actual_output": null,
+      "status": "not_run"
+    },
+    {
+      "id": "TC09",
+      "name": "Two-agent orchestration",
+      "expected_agents": [
+        "qa",
+        "fact_checker"
+      ],
+      "reference_passage": "Left-arm seamer Irfan Pathan claimed figures of 3-37 off four overs, while Rudra Pratap Singh took 2-28.\n\nIf India can beat South Africa, it would create a three-way tie and require net run-rates to decide the two teams going through.",
+      "input": "What bowling figures did Irfan Pathan achieve off four overs, and what were Rudra Pratap Singh's figures? Also fact-check the claim that Irfan Pathan took four wickets for 37 runs off four overs. Cite evidence and source IDs.",
+      "expected": [
+        "QA: Irfan Pathan 3-37; Rudra Pratap Singh 2-28.",
+        "Fact-check: CONTRADICTED, if the evidence refers to the same match.",
+        "Both tools execute and cite relevant evidence."
+      ],
+      "source_note": "Known passage contains the figures; if retrieval is ambiguous, clarify event rather than guessing.",
+      "actual_output": null,
+      "status": "not_run"
+    },
+    {
+      "id": "TC10",
+      "name": "All three agents",
+      "expected_agents": [
+        "summarizer",
+        "qa",
+        "fact_checker"
+      ],
+      "reference_passage": "Australia won by two wickets by running a bye on the final ball of the closing Group A tie on September 30, which ensured they reached the semifinals and ended India's hopes.",
+      "input": "Summarize the following passage in two sentences:\nAustralia won by two wickets by running a bye on the final ball of the closing Group A tie on September 30, which ensured they reached the semifinals and ended India's hopes.\n\nThen answer: How did Australia score the winning run in their closing Group A match on September 30?\n\nFinally, fact-check the claim that Australia won that match by five wickets. Return the summary, answer, verdict, evidence and source IDs.",
+      "expected": [
+        "Summary preserves the passage without naming an unsupported opponent.",
+        "QA: By running a bye on the final ball.",
+        "Fact-check: CONTRADICTED.",
+        "All three tools execute; fact-check input is self-contained; no fabricated tool observations."
+      ],
+      "source_note": "Expected article ID 8391 or 9118, chunk 2, subject to actual retrieval.",
+      "actual_output": null,
+      "status": "not_run"
+    }
+  ]
+}

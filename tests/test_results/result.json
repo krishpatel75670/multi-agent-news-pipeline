@@ -1,0 +1,42 @@
+[
+  {
+    "test_id": "TC01",
+    "actual_output": "Australia secured a two-wicket victory over India on September 30 by running a bye on the final ball of their closing Group A match. This win ensured Australia's advancement to the semifinals while ending India's tournament hopes."
+  },
+  {
+    "test_id": "TC02",
+    "actual_output": "India successfully tied the three-Test series against Sri Lanka with a five-wicket victory in the deciding match in Colombo. Despite battling back problems, V.V.S. Laxman scored an unbeaten century (103 runs) on the final day to seal the win and achieve his 16th Test century."
+  },
+  {
+    "test_id": "TC03",
+    "actual_output": "Australia won their closing Group A cricket match on September 30 by two wickets.\n\nSupporting Evidence: \"Australia won by two wickets by running a bye on the final ball of the closing Group A tie on September 30, which ensured they reached the semifinals and ended India's hopes.\"\n\nSource IDs: Article ID: 8391 (Chunk ID: 2), Article ID: 9118 (Chunk ID: 2)"
+  },
+  {
+    "test_id": "TC04",
+    "actual_output": "Umpire Ian Gould intervened in the altercation between Gambhir and Afridi, and India won the third game by 46 runs.\n\nSupporting Evidence:\n\n\"Gambhir and Afridi were involved in a heated altercation after they collided, forcing umpire Ian Gould to intervene and separate them.\"\n\"India won the third game by 46 runs to lead the five-match series 2-1.\"\nSource ID: Article ID: 3806, Chunk ID: 8"
+  },
+  {
+    "test_id": "TC05",
+    "actual_output": "Insufficient information in the retrieved context to determine the exact number of spectators who attended Australia's closing Group A match on September 30."
+  },
+  {
+    "test_id": "TC06",
+    "actual_output": "The claim that India secured a five-wicket victory in the deciding Test against Sri Lanka in Colombo to tie the three-Test series is CORROBORATED.\n\nExplanation: The retrieved news context confirms that India tied the three-Test series with Sri Lanka after V.V.S. Laxman overcame back problems to score an unbeaten century on the final day of the deciding match in Colombo, securing a five-wicket victory.\n\nEvidence: \"India tied the three-Test series with Sri Lanka after V.V.S. Laxman overcame back problems to score an unbeaten century on the final day of the deciding match in Colombo to seal a five-wicket victory.\"\n\nSource ID: Article ID: 1502, Chunk ID: 0"
+  },
+  {
+    "test_id": "TC07",
+    "actual_output": "Verdict: CONTRADICTED\n\nExplanation: The claim that Australia won their closing Group A cricket match on September 30 by five wickets is incorrect. According to the news context, Australia won the match by two wickets—securing victory by running a bye on the final ball.\n\nEvidence: \"Australia won by two wickets by running a bye on the final ball of the closing Group A tie on September 30, which ensured they reached the semifinals and ended India's hopes.\"\n\nSource IDs: Article ID: 8391, Chunk ID: 2 (and Article ID: 9118, Chunk ID: 2)"
+  },
+  {
+    "test_id": "TC08",
+    "actual_output": "Verdict: UNVERIFIABLE.\n\nExplanation: The retrieved evidence mentions Australia's closing Group A match on September 30, but does not provide the attendance number. Therefore, the claim cannot be confirmed or contradicted based on the available context.\n\nSupporting Evidence: No sufficient evidence found. Source ID: Not available."
+  },
+  {
+    "test_id": "TC09",
+    "actual_output": "Irfan Pathan achieved bowling figures of 3-37 off four overs (three wickets for 37 runs), while Rudra Pratap Singh took 2-28.\n\nThe claim that Irfan Pathan took four wickets for 37 runs off four overs has been fact-checked and is CONTRADICTED. He took three wickets, not four.\n\nSupporting Evidence:\n\n\"Left-arm seamer Irfan Pathan claimed figures of 3-37 off four overs, while Rudra Pratap Singh took 2-28.\"\nSource:\n\nArticle ID: 2164, Chunk ID: 7"
+  },
+  {
+    "test_id": "TC10",
+    "actual_output": "Summary: On September 30, Australia secured a dramatic two-wicket victory over India in the closing Group A tie by completing a bye on the final ball. This crucial win advanced Australia to the semifinals while officially eliminating India from the tournament.\nAnswer: Australia scored the winning run by running a bye on the final ball of the match.\nFact-Check Verdict: CONTRADICTED\nExplanation: The claim states that Australia won the match by five wickets, but the evidence shows they won by two wickets.\nSupporting Evidence: \"Australia won by two wickets by running a bye on the final ball of the closing Group A tie on September 30, which ensured they reached the semifinals and ended India's hopes.\"\nSource IDs: Article ID: 8391, Chunk ID: 2 (also found in Article ID: 9118, Chunk ID: 2)"
+  }
+]
